@@ -37,7 +37,6 @@ def main(page: ft.Page):
         page.update()
         
         try:
-            # Call your FastAPI backend
             response = httpx.post(f"{API_URL}/auth/send-otp", json={"phone": phone_input.value})
             
             if response.status_code == 200:
@@ -67,7 +66,6 @@ def main(page: ft.Page):
             if response.status_code == 200:
                 status_text.value = "Login Successful! Welcome to IEYFWW."
                 status_text.color = "#FFC107"
-                # Later we will navigate to the main chat screen here
             else:
                 status_text.value = response.json().get("detail", "Invalid OTP")
                 status_text.color = "red"
@@ -76,8 +74,9 @@ def main(page: ft.Page):
             status_text.color = "red"
         page.update()
 
+    # FIXED: Removed text="" and put the string directly inside the button
     send_btn = ft.Button(
-        text="Send OTP", 
+        "Send OTP", 
         on_click=send_otp_click, 
         bgcolor="#FFC107", 
         color="#0B6E4F",
@@ -85,7 +84,7 @@ def main(page: ft.Page):
     )
     
     verify_btn = ft.Button(
-        text="Verify OTP", 
+        "Verify OTP", 
         on_click=verify_otp_click, 
         bgcolor="#FFC107", 
         color="#0B6E4F",
@@ -107,5 +106,4 @@ def main(page: ft.Page):
         ], horizontal_alignment=ft.CrossAxisAlignment.CENTER)
     )
 
-# THE FIX IS HERE: Changed ft.app to ft.run
 ft.run(main)
