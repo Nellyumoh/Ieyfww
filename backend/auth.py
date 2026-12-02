@@ -1,9 +1,11 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from supabase_client import supabase
+from backend.supabase_client import supabase
 from datetime import datetime, timezone, timedelta
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+
+# Simple in-memory rate limiter for OTPs
 otp_log = {}
 OTP_MAX_PER_HOUR = 3
 
