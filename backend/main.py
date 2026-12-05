@@ -1,3 +1,9 @@
+import sys
+import os
+
+# This tells Python to look inside the current folder for imports
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from auth import router as auth_router
