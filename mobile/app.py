@@ -1,8 +1,8 @@
 import flet as ft
 import httpx
 
-# Use 127.0.0.1 since Flet and FastAPI are running on the same phone
-API_URL = "http://127.0.0.1:8000"
+# YOUR NEW LIVE BACKEND URL
+API_URL = "https://ieyfww-backend.vercel.app"
 
 def main(page: ft.Page):
     page.title = "IEYFWW"
@@ -34,6 +34,7 @@ def main(page: ft.Page):
     # Button Actions
     def send_otp_click(e):
         status_text.value = "Sending OTP..."
+        status_text.color = "white"
         page.update()
         
         try:
@@ -55,6 +56,7 @@ def main(page: ft.Page):
 
     def verify_otp_click(e):
         status_text.value = "Verifying..."
+        status_text.color = "white"
         page.update()
         
         try:
@@ -66,6 +68,7 @@ def main(page: ft.Page):
             if response.status_code == 200:
                 status_text.value = "Login Successful! Welcome to IEYFWW."
                 status_text.color = "#FFC107"
+                # Next stage: Navigate to main chat screen
             else:
                 status_text.value = response.json().get("detail", "Invalid OTP")
                 status_text.color = "red"
@@ -74,7 +77,6 @@ def main(page: ft.Page):
             status_text.color = "red"
         page.update()
 
-    # FIXED: Removed text="" and put the string directly inside the button
     send_btn = ft.Button(
         "Send OTP", 
         on_click=send_otp_click, 
@@ -92,7 +94,6 @@ def main(page: ft.Page):
         visible=False
     )
 
-    # Add everything to the screen
     page.add(
         ft.Column([
             title,
