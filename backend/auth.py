@@ -1,19 +1,18 @@
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
-from supabase_client import supabase
+from backend.supabase_client import supabase
 from datetime import datetime, timezone, timedelta
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
-# Simple in-memory rate limiter
 otp_log = {}
 OTP_MAX_PER_HOUR = 3
 
 class SendOTPReq(BaseModel):
-    email: str  # Changed from phone to email
+    email: str
 
 class VerifyOTPReq(BaseModel):
-    email: str  # Changed from phone to email
+    email: str
     token: str
 
 def _rate_limit_ok(email: str) -> bool:
@@ -27,7 +26,6 @@ def send_otp(req: SendOTPReq):
     if not _rate_limit_ok(req.email):
         raise HTTPException(429, "Too many OTP requests. Try again in an hour.")
     try:
-        # Tell Supabase to send an email OTP
         supabase.auth.sign_in_with_otp({"email": req.email})
     except Exception as e:
         raise HTTPException(400, f"OTP send failed: {e}")

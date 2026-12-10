@@ -1,7 +1,7 @@
 import flet as ft
 import httpx
 
-API_URL = "https://ieyfww-api.onrender.com"
+API_URL = "https://ieyfww.vercel.app"
 
 def main(page: ft.Page):
     page.title = "IEYFWW"
@@ -9,7 +9,6 @@ def main(page: ft.Page):
     page.padding = 30
     page.vertical_alignment = ft.MainAxisAlignment.CENTER
 
-    # UI Elements
     title = ft.Text("IEYFWW", size=40, weight=ft.FontWeight.BOLD, color="white")
     subtitle = ft.Text("Ikot Ese Youth Foundation Worldwide", color="#FFC107", size=14)
     

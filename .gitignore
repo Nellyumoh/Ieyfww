@@ -1,5 +1,5 @@
 .env
-mobile/
 api/
 index.py
 vercel.json
+__pycache__/
